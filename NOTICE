@@ -20,6 +20,14 @@ generalisation, optional single-pulse rotation sync, optional simulator,
 additional gadget headers) are released under the same MIT licence.
 The unmodified upstream README is kept at firmware/UPSTREAM-README.md.
 
+The following files are copied unmodified from the upstream multivox repository
+(MIT, Copyright (c) 2025 James Brown) and are used by its demo programs only:
+
+  firmware/models/wirebug.obj
+  firmware/models/cartoon_bird.vox.gz
+  firmware/images/multivox.jpg
+  firmware/images/virtex.jpg
+
 
 ================================================================================
 2. Third-party runtime dependencies (NOT bundled)
@@ -55,7 +63,8 @@ Depth-Anything-V2-Small
   It is not part of this repository.
 
 No model weights, texture packs, game assets, CT/MRI datasets or third-party
-3D models are distributed with LUMORA.
+3D models are distributed with LUMORA, apart from the small upstream multivox
+demo assets listed in section 1 (MIT).
 
 
 ================================================================================

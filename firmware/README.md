@@ -127,7 +127,8 @@ firmware/
 │   ├── toys/               # 上游演示程序
 │   └── simulator/          # virtex：X11/GLES 模拟器（可选）
 ├── python/                 # 校准、测试图案、点云接收（上游）
-└── models/                 # 演示模型
+├── models/                 # 上游演示模型（MIT，来自 multivox）
+└── images/                 # 上游 README 配图（MIT，来自 multivox）
 ```
 
 ---

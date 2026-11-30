@@ -11,6 +11,11 @@
 
 ![LUMORA 结构示意](../docs/images/hardware-overview.svg)
 
+<div align="center">
+<img src="../docs/images/real_cactus.jpg" alt="运行中的 LUMORA" width="320">
+<br><sub>运行中的 LUMORA（长曝光实拍，单个 64³ 帧）</sub>
+</div>
+
 ---
 
 ## 目录

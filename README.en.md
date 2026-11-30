@@ -37,6 +37,32 @@ desktop voxeliser, and the wire protocol.
 <img src="docs/images/architecture.svg" alt="LUMORA architecture" width="92%">
 </div>
 
+## What it looks like
+
+### Real photos
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/real_cactus.jpg" width="300" alt="Cactus"><br><sub>Cactus — depth reads even in one colour</sub></td>
+    <td align="center"><img src="docs/images/real_head.jpg" width="300" alt="Head"><br><sub>Head — RGB332 gradients and silhouette</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/real_figure.jpg" width="285" alt="Figure"><br><sub>Figure — low-brightness shading</sub></td>
+    <td align="center"><img src="docs/images/real_ring.jpg" width="360" alt="Ring"><br><sub>Ring — wide volume, smooth colour sweeps</sub></td>
+  </tr>
+</table>
+<sub>All photos are single long-exposure shots of the actual device (not video composites); camera EXIF/GPS has been stripped.</sub>
+</div>
+
+### LUMORA Studio
+
+<div align="center">
+<img src="docs/images/studio.png" alt="LUMORA Studio" width="88%">
+<br>
+<sub>Load model → voxelise → preview → push to the device</sub>
+</div>
+
 ## Sub-projects
 
 | Directory | What it is | Stack | Entry point |

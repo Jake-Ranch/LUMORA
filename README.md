@@ -72,14 +72,32 @@
 
 ## 先看效果
 
+### 真机实拍
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/real_cactus.jpg" width="300" alt="仙人掌"><br><sub>仙人掌 · 单色也能看出层与体积</sub></td>
+    <td align="center"><img src="docs/images/real_head.jpg" width="300" alt="头像"><br><sub>头像 · RGB332 渐变与轮廓</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/real_figure.jpg" width="285" alt="人像"><br><sub>人像 · 低亮度下的明暗层次</sub></td>
+    <td align="center"><img src="docs/images/real_ring.jpg" width="360" alt="环形"><br><sub>环形 · 大范围体素与色彩过渡</sub></td>
+  </tr>
+</table>
+<sub>以上均为设备长曝光实拍（单张照片，非视频合成）；已去除相机 EXIF/GPS 元数据。</sub>
+</div>
+
+### Studio 界面
+
 <div align="center">
 <img src="docs/images/studio.png" alt="LUMORA Studio 界面" width="88%">
 <br>
 <sub>LUMORA Studio：加载模型 → 体素化 → 3D 预览 → 一键推送到设备</sub>
 </div>
 
-> 上图是真实运行截图：默认 demo 模型被切成 7,157 个体素，显示在 64³ 网格里。
-> 所有效果图都由仓库内脚本生成（`docs/images/make_hero.py`），可复现。
+> 截图中的默认 demo 模型被切成 7,157 个体素，显示在 64³ 网格里。
+> 顶部的品牌横幅由 `docs/images/make_hero.py` 从真实体素化结果生成，可复现。
 
 ---
 

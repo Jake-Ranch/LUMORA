@@ -80,6 +80,7 @@ demo assets listed in section 1 (MIT).
   docs/images/real_head.jpg         photograph of the device (this project)
   docs/images/real_figure.jpg       photograph of the device (this project)
   docs/images/real_ring.jpg         photograph of the device (this project)
+  docs/images/real_prototype.jpg    photograph of the open-frame prototype (this project)
 
 The two scripts are deterministic: re-running them reproduces the assets from
 source, with no third-party input. The photographs are original works of the

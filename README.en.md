@@ -55,6 +55,14 @@ desktop voxeliser, and the wire protocol.
 <sub>All photos are single long-exposure shots of the actual device (not video composites); camera EXIF/GPS has been stripped.</sub>
 </div>
 
+### Prototype test rig
+
+<div align="center">
+<img src="docs/images/real_prototype.jpg" alt="Open-frame prototype" width="340">
+<br><sub>The rig before the enclosure: turntable, slip ring, drive motor and the exposed panels.<br>
+The red voxels are a cup. Every mechanical part is verified in this state before it goes into the shell.</sub>
+</div>
+
 ### LUMORA Studio
 
 <div align="center">

@@ -88,6 +88,14 @@
 <sub>以上均为设备长曝光实拍（单张照片，非视频合成）；已去除相机 EXIF/GPS 元数据。</sub>
 </div>
 
+### 原型与测试架
+
+<div align="center">
+<img src="docs/images/real_prototype.jpg" alt="未装外壳的原型" width="340">
+<br><sub>装壳前的测试架：转盘、滑环、驱动电机与裸露的面板；画面里的红色体素是一只杯子。<br>
+机械件在进外壳之前，就是在这种「摊开」的状态下逐项验证的。</sub>
+</div>
+
 ### Studio 界面
 
 <div align="center">

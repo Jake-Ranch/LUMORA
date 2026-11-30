@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" role="img" aria-label="LUMORA system architecture">
+  <title>LUMORA 系统架构</title>
+  <desc>PC 端的 LUMORA Studio 把内容体素化，经 TCP / 串口 / SSH 发送到树莓派接收器，写入双缓冲共享内存，由 vortex 驱动按旋转角度扫描到两块 HUB75 面板。</desc>
+  <style>
+    .t { font-family: 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif; }
+    .title { font-size: 26px; font-weight: 700; fill: #e6edf3; }
+    .sub { font-size: 13px; fill: #8b98ab; }
+    .group { font-size: 14px; font-weight: 600; fill: #7ce7ff; letter-spacing: .04em; }
+    .box { font-size: 15px; font-weight: 600; fill: #e6edf3; }
+    .small { font-size: 12px; fill: #9aa4b2; }
+    .mono { font-family: 'Cascadia Code', Consolas, monospace; font-size: 12.5px; fill: #c9d1d9; }
+    .frame { fill: #0f1420; stroke: #26314a; stroke-width: 1.6; }
+    .node { fill: #141b2b; stroke: #33415f; stroke-width: 1.4; }
+    .hot { fill: #0d2630; stroke: #39c5bb; stroke-width: 1.8; }
+    .flow { stroke: #4a90d9; stroke-width: 2; fill: none; }
+    .flow2 { stroke: #e6a23c; stroke-width: 2; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a90d9"/>
+    </marker>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e6a23c"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="620" rx="18" fill="#0a0d14"/>
+
+  <text class="t title" x="48" y="58">LUMORA 系统架构</text>
+  <text class="t sub" x="48" y="82">内容 → 体素 → 双缓冲 → 旋转扫描。每一层都只认 (N,4) uint8 体素。</text>
+
+  <!-- PC group -->
+  <rect class="t frame" x="40" y="112" width="360" height="400" rx="14"/>
+  <text class="t group" x="64" y="146">PC · LUMORA STUDIO</text>
+  <text class="t small" x="64" y="168">Python 3.10+ / Tkinter</text>
+
+  <rect class="t node" x="64" y="188" width="312" height="76" rx="10"/>
+  <text class="t box" x="84" y="218">内容源</text>
+  <text class="t small" x="84" y="240">GLB · OBJ · 文字 · 摄像头 · CT/MRI</text>
+
+  <rect class="t node" x="64" y="284" width="312" height="76" rx="10"/>
+  <text class="t box" x="84" y="314">engine/ · 体素化</text>
+  <text class="t small" x="84" y="336">Open3D · PIL · glTF · 深度网络</text>
+
+  <rect class="t node" x="64" y="380" width="312" height="76" rx="10"/>
+  <text class="t box" x="84" y="410">预览 + 传输</text>
+  <text class="t small" x="84" y="432">matplotlib · TCP / Serial / SSH</text>
+
+  <path class="t flow" d="M220 264 L220 284" marker-end="url(#arrow)"/>
+  <path class="t flow" d="M220 360 L220 380" marker-end="url(#arrow)"/>
+
+  <!-- transport layer -->
+  <rect class="t frame" x="440" y="150" width="250" height="330" rx="14"/>
+  <text class="t group" x="464" y="184">传输</text>
+  <text class="t small" x="464" y="206">三种任选，协议相同</text>
+
+  <text class="t mono" x="466" y="248">TCP :22104</text>
+  <text class="t small" x="466" y="268">gzip 帧 · 最低延迟</text>
+  <line x1="466" y1="282" x2="664" y2="282" stroke="#26314a"/>
+
+  <text class="t mono" x="466" y="314">USB Serial</text>
+  <text class="t small" x="466" y="334">3 Mbps · 免网络</text>
+  <line x1="466" y1="348" x2="664" y2="348" stroke="#26314a"/>
+
+  <text class="t mono" x="466" y="380">SSH / SCP</text>
+  <text class="t small" x="466" y="400">.vox.gz · .vanim 动画</text>
+
+  <path class="t flow" d="M376 418 L440 380" marker-end="url(#arrow)"/>
+  <path class="t flow" d="M690 300 L740 300" marker-end="url(#arrow)"/>
+
+  <!-- Pi group -->
+  <rect class="t frame" x="740" y="112" width="330" height="400" rx="14"/>
+  <text class="t group" x="764" y="146">RASPBERRY PI 4B</text>
+  <text class="t small" x="764" y="168">Raspberry Pi OS · root</text>
+
+  <rect class="t node" x="764" y="188" width="282" height="72" rx="10"/>
+  <text class="t mono" x="784" y="218">lumora_receiver.py</text>
+  <text class="t small" x="784" y="240">TCP · Serial · 文件监控</text>
+
+  <rect class="t hot" x="764" y="284" width="282" height="78" rx="10"/>
+  <text class="t mono" x="784" y="312">/dev/shm/vortex_double_buffer</text>
+  <text class="t small" x="784" y="334">2 × 262,144 B + 8 B 页标志</text>
+
+  <rect class="t node" x="764" y="386" width="282" height="72" rx="10"/>
+  <text class="t mono" x="784" y="416">vortex (firmware/)</text>
+  <text class="t small" x="784" y="438">旋转同步 · 切片映射 · 扫描</text>
+
+  <path class="t flow" d="M905 260 L905 284" marker-end="url(#arrow)"/>
+  <path class="t flow" d="M905 362 L905 386" marker-end="url(#arrow)"/>
+
+  <!-- device -->
+  <rect class="t frame" x="1110" y="150" width="250" height="330" rx="14"/>
+  <text class="t group" x="1134" y="184">旋转体</text>
+  <text class="t small" x="1134" y="206">2 × 64×64 HUB75E</text>
+
+  <g transform="translate(1134,232)">
+    <rect x="0" y="18" width="96" height="128" rx="6" fill="#101a2b" stroke="#4a90d9" stroke-width="2" transform="skewY(-8)"/>
+    <rect x="96" y="18" width="96" height="128" rx="6" fill="#101a2b" stroke="#39c5bb" stroke-width="2" transform="skewY(8)"/>
+    <line x1="48" y1="8" x2="48" y2="156" stroke="#e6a23c" stroke-width="2" stroke-dasharray="5 4"/>
+    <text class="t small" x="52" y="176">旋转轴</text>
+  </g>
+
+  <text class="t small" x="1134" y="436">人眼视觉暂留积分成 64³ 体素</text>
+
+  <path class="t flow" d="M1046 422 L1110 360" marker-end="url(#arrow)"/>
+
+  <!-- rotation sync -->
+  <rect class="t node" x="764" y="520" width="282" height="58" rx="10"/>
+  <text class="t small" x="784" y="545">零点传感器（光电 / 霍尔）</text>
+  <text class="t mono" x="784" y="565">GPIO1 → rotation.c</text>
+  <path class="t flow2" d="M1046 548 L1110 470" marker-end="url(#arrow2)"/>
+  <text class="t small" x="1052" y="512">同步</text>
+</svg>

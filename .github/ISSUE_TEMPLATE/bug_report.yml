@@ -1,0 +1,78 @@
+name: Bug report
+description: Something does not work — help us reproduce it.
+title: "[bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Do not paste passwords, SSH keys, private IPs or
+        personal paths.** Run `docs/troubleshooting.md` section 0 first, it solves
+        most "nothing shows up" cases.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which component?
+      options:
+        - host/ — LUMORA Studio (desktop app)
+        - pi/ — receiver / test patterns
+        - firmware/ — the C driver
+        - hardware/ — mechanics, wiring, CAD
+        - docs/ — documentation
+        - other / not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the exact error message and what you expected instead.
+      placeholder: |
+        I ran `sudo python3 pi/tools/test_pattern.py --pattern wheel`
+        and the panels stay dark. Expected: a rainbow cylinder.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. build firmware with ...
+        2. start driver with ...
+        3. send frame from Studio with ...
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / diagnostics
+      description: Output of the commands in docs/troubleshooting.md §7.
+      render: shell
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        OS / Python:
+        Raspberry Pi model + OS:
+        Panel model + scan type (ABCDE / shift register):
+        Slip ring / battery / wireless power: yes or no
+        Rotating at the time: rpm
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I removed credentials, private IPs and personal paths from the logs.
+          required: true

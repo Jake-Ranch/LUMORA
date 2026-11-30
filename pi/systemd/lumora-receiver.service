@@ -1,0 +1,20 @@
+[Unit]
+Description=LUMORA voxel receiver (TCP / serial / file watch)
+After=network-online.target lumora-driver.service
+Wants=network-online.target
+Requires=lumora-driver.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/lumora/pi
+ExecStart=/usr/bin/python3 /opt/lumora/pi/lumora_receiver.py
+Restart=always
+RestartSec=3
+# Receiver logs one line per frame at most; keep the journal from growing forever.
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

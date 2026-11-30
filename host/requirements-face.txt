@@ -1,0 +1,14 @@
+# LUMORA Studio — optional face-depth mode
+#   pip install -r requirements-face.txt
+#
+# The depth model (Depth-Anything-V2-Small) is downloaded from Hugging Face on
+# first use (~100 MB). It is NOT redistributed with this repository.
+# Model licence: Apache-2.0 — https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf
+
+torch>=2.0                # CPU wheel by default; use the CUDA index for GPU
+transformers>=4.41
+mediapipe>=0.10
+opencv-python>=4.7
+mss>=6.1                  # screen-capture input
+protobuf>=3.20,<5.0       # mediapipe pins protobuf < 5
+accelerate>=0.26          # recommended for transformers

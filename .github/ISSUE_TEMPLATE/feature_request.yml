@@ -1,0 +1,53 @@
+name: Feature request
+description: Suggest a new content mode, transport, hardware revision or doc.
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: check the [Roadmap](../README.md#roadmap) and
+        [docs/architecture.md](../docs/architecture.md#8-扩展点) — the architecture
+        is designed so new content sources only need the protocol.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New content mode (host/modes)
+        - New transport (host/core/network.py)
+        - Protocol change
+        - Firmware / new panel profile
+        - Hardware / enclosure
+        - Documentation / translation
+        - Tooling / CI
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      placeholder: I want to drive LUMORA from TouchDesigner over WebSocket.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: If it is a protocol change, explain backward compatibility.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to open a PR for this.
+        - label: I can test it on real hardware.

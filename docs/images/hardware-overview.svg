@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="LUMORA hardware overview">
+  <title>LUMORA 结构剖面示意</title>
+  <desc>底座内有步进电机、中空同步带、树莓派与电源；滑环把电与信号送到旋转体；转盘上装两块 64×64 面板、电池缓冲与零点传感器。</desc>
+  <style>
+    .t { font-family: 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif; }
+    .title { font-size: 26px; font-weight: 700; fill: #e6edf3; }
+    .sub { font-size: 13px; fill: #8b98ab; }
+    .label { font-size: 13px; fill: #c9d1d9; }
+    .small { font-size: 11.5px; fill: #8b98ab; }
+    .tag { font-size: 12px; font-weight: 600; fill: #7ce7ff; letter-spacing: .05em; }
+    .static { fill: #131a29; stroke: #3a4b6b; stroke-width: 1.8; }
+    .rot { fill: #0d2630; stroke: #39c5bb; stroke-width: 1.8; }
+    .panel { fill: #16233a; stroke: #4a90d9; stroke-width: 2; }
+    .power { fill: #2a1c0d; stroke: #e6a23c; stroke-width: 1.6; }
+    .axis { stroke: #e6a23c; stroke-width: 2; stroke-dasharray: 7 6; }
+    .flow { stroke: #4a90d9; stroke-width: 2; fill: none; }
+    .flowp { stroke: #e6a23c; stroke-width: 2; fill: none; }
+    .leader { stroke: #5a6b8a; stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a90d9"/>
+    </marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e6a23c"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" rx="18" fill="#0a0d14"/>
+  <text class="t title" x="48" y="56">结构剖面示意</text>
+  <text class="t sub" x="48" y="80">「分体」= 底座与旋转显示头可分离；滑环（或无线供电）负责把电与信号送上旋转体。</text>
+
+  <!-- rotation axis -->
+  <line class="axis" x1="430" y1="120" x2="430" y2="660"/>
+  <text class="t small" x="440" y="136">旋转轴</text>
+
+  <!-- rotating volume -->
+  <rect x="330" y="190" width="200" height="200" fill="none" stroke="#243a5a" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <text class="t tag" x="366" y="222">64³ 体素</text>
+  <text class="t small" x="366" y="242">视觉暂留积分区</text>
+
+  <!-- panels -->
+  <rect class="panel" x="300" y="180" width="26" height="220" rx="3"/>
+  <rect class="panel" x="534" y="180" width="26" height="220" rx="3"/>
+  <text class="t label" x="196" y="176">64×64 HUB75</text>
+  <text class="t small" x="196" y="196">面板 0</text>
+  <path class="leader" d="M292 186 L300 196"/>
+  <text class="t label" x="576" y="176">64×64 HUB75</text>
+  <text class="t small" x="576" y="196">面板 1（背靠背）</text>
+  <path class="leader" d="M566 186 L552 196"/>
+
+  <!-- turntable -->
+  <rect class="rot" x="260" y="420" width="340" height="28" rx="6"/>
+  <text class="t tag" x="276" y="440">转盘（rotating）</text>
+
+  <!-- battery buffer on rotor -->
+  <rect class="power" x="470" y="348" width="120" height="56" rx="8"/>
+  <text class="t label" x="484" y="372">电池缓冲</text>
+  <text class="t small" x="484" y="392">5V 不断电</text>
+
+  <!-- sensor -->
+  <rect class="rot" x="286" y="330" width="100" height="34" rx="6"/>
+  <text class="t small" x="296" y="352">零点传感器</text>
+  <path class="flow" d="M386 347 L430 347" marker-end="url(#a)"/>
+
+  <!-- slip ring -->
+  <rect class="static" x="396" y="474" width="68" height="52" rx="6"/>
+  <text class="t small" x="482" y="496">滑环</text>
+  <text class="t small" x="482" y="512">定子 / 转子</text>
+  <path class="leader" d="M464 500 L466 500"/>
+
+  <!-- base -->
+  <rect class="static" x="230" y="540" width="400" height="130" rx="12"/>
+  <text class="t tag" x="248" y="566">底座（static）</text>
+
+  <!-- motor -->
+  <circle class="static" cx="300" cy="622" r="30"/>
+  <text class="t small" x="276" y="626">42 步进</text>
+  <path class="flowp" d="M330 622 L396 622" marker-end="url(#p)"/>
+  <text class="t small" x="338" y="612">中空皮带</text>
+
+  <!-- pi + psu -->
+  <rect class="static" x="470" y="566" width="140" height="42" rx="6"/>
+  <text class="t small" x="486" y="592">Raspberry Pi 4B</text>
+  <rect class="static" x="470" y="616" width="140" height="40" rx="6"/>
+  <text class="t small" x="486" y="641">5V / 24V 电源</text>
+
+  <!-- signal path pi -> slip ring -> panels -->
+  <path class="flow" d="M470 580 L430 552 L430 526" marker-end="url(#a)"/>
+  <path class="flow" d="M430 474 L430 448" marker-end="url(#a)"/>
+  <text class="t small" x="446" y="462">信号 + 电源</text>
+
+  <!-- power path -->
+  <path class="flowp" d="M610 636 L700 636 L700 380 L590 380" marker-end="url(#p)"/>
+  <text class="t small" x="706" y="520">供电</text>
+
+  <!-- legend -->
+  <rect x="830" y="180" width="330" height="210" rx="12" fill="#0f1420" stroke="#26314a"/>
+  <text class="t tag" x="852" y="208">图例</text>
+  <rect class="static" x="852" y="226" width="22" height="14" rx="3"/>
+  <text class="t small" x="884" y="238">静止件：底座、轴、滑环定子</text>
+  <rect class="rot" x="852" y="252" width="22" height="14" rx="3"/>
+  <text class="t small" x="884" y="264">旋转件：转盘、面板、电池、传感器</text>
+  <rect class="panel" x="852" y="278" width="22" height="14" rx="3"/>
+  <text class="t small" x="884" y="290">HUB75 面板 ×2（背靠背）</text>
+  <rect class="power" x="852" y="304" width="22" height="14" rx="3"/>
+  <text class="t small" x="884" y="316">电源 / 电池缓冲</text>
+  <path class="flow" d="M852 336 L874 336"/>
+  <text class="t small" x="884" y="340">GPIO / HUB75 信号</text>
+  <path class="flowp" d="M852 360 L874 360"/>
+  <text class="t small" x="884" y="364">5V 供电</text>
+
+  <text class="t small" x="830" y="430">两种拓扑：Pi 在转盘上（信号最干净）</text>
+  <text class="t small" x="830" y="450">或 Pi 在底座（转盘轻，信号过滑环）。</text>
+  <text class="t small" x="830" y="470">详见 hardware/README.md。</text>
+
+  <text class="t small" x="48" y="700">⚠️ 高速旋转件必须做动平衡并加防护罩；升速前确认线束与配重固定。</text>
+</svg>

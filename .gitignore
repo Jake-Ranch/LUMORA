@@ -1,0 +1,47 @@
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# ── local secrets / machine config ──────────────────────────────────────────
+.env
+.env.*
+*.pem
+*.key
+voxel_slicer_config_local.py
+
+# ── generated voxel data ────────────────────────────────────────────────────
+*.vox.gz
+!firmware/models/*.vox.gz
+*.vanim
+*.npz
+voxels/
+host/models/
+nn_models/
+*.log
+
+# ── build output ────────────────────────────────────────────────────────────
+firmware/build/
+build/
+dist/
+*.o
+*.a
+firmware/vortex
+
+# ── 3D models: keep only the generated demo model ───────────────────────────
+*.glb
+!host/examples/demo_torus.glb
+
+# ── editors / OS ────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*~
+*.swp

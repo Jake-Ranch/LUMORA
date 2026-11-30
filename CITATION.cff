@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you build on LUMORA, please cite this repository."
+title: "LUMORA: an open-source 64x64x64 rotary volumetric display"
+abstract: >-
+  LUMORA (驻光) is a complete open-source volumetric display: a Raspberry Pi 4B
+  scans two rotating 64x64 HUB75 panels in sync with rotation to produce a
+  64x64x64 RGB332 voxel image. The repository contains the desktop voxelisation
+  and streaming application, the Raspberry Pi runtime, the C scan driver
+  (a fork of multivox), the 3D-printable enclosure, the hardware documentation
+  and the wire protocol specification.
+type: software
+authors:
+  - name: "LUMORA contributors"
+repository-code: "https://github.com/Jake-Ranch/LUMORA"
+url: "https://github.com/Jake-Ranch/LUMORA"
+license: Apache-2.0
+license-url: "https://github.com/Jake-Ranch/LUMORA/blob/main/LICENSE"
+version: 1.0.0
+date-released: 2026-12-01
+keywords:
+  - volumetric display
+  - persistence of vision
+  - voxel
+  - raspberry pi
+  - hub75
+  - open hardware
+references:
+  - type: software
+    title: "multivox"
+    authors:
+      - family-names: Brown
+        given-names: James
+    repository-code: "https://github.com/AncientJames/multivox"
+    license: MIT
+    notes: "Upstream project that LUMORA's scan driver is forked from."

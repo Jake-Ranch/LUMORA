@@ -1,0 +1,20 @@
+[Unit]
+Description=LUMORA volumetric driver (HUB75 scanner)
+After=multi-user.target
+Before=lumora-receiver.service
+# The driver needs the rotation sensor and the GPU-less GPIO path, so no
+# graphical target dependency is required.
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/lumora/firmware/build
+ExecStart=/opt/lumora/firmware/build/vortex
+Restart=always
+RestartSec=2
+User=root
+# Keep the driver's stdout (rpm / uS-per-frame telemetry) in the journal:
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

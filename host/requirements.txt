@@ -1,0 +1,23 @@
+# LUMORA Studio — core dependencies
+# Python 3.10 – 3.12 recommended (open3d / mediapipe wheels lag on newer versions).
+#   pip install -r requirements.txt
+# Optional extras (face mode, dev tools) live in requirements-face.txt / requirements-dev.txt.
+
+# ── core GUI + preview ──────────────────────────────────────────────────────
+numpy>=1.24
+matplotlib>=3.5
+Pillow>=9.0
+
+# ── 3D model mode ───────────────────────────────────────────────────────────
+trimesh>=3.21
+open3d>=0.16
+scipy>=1.7                 # KD-tree fallback in the voxelizer
+
+# ── transports (all optional at runtime) ────────────────────────────────────
+paramiko>=2.11             # SSH / SCP
+scp>=0.14
+pyserial>=3.5              # USB serial
+
+# ── ETM-P64 touch panel (optional) ──────────────────────────────────────────
+pyusb>=1.2
+libusb-package>=1.0

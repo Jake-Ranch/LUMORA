@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the build guide first
+    url: https://github.com/Jake-Ranch/LUMORA/blob/main/docs/build-guide.md
+    about: Step-by-step from flashing the SD card to first light.
+  - name: Troubleshooting matrix
+    url: https://github.com/Jake-Ranch/LUMORA/blob/main/docs/troubleshooting.md
+    about: Layer-by-layer diagnosis, including the commands to collect logs.
+  - name: Protocol specification
+    url: https://github.com/Jake-Ranch/LUMORA/blob/main/docs/protocol.md
+    about: Frame format, animation packets, shared memory and test vectors.

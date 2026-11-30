@@ -1,0 +1,21 @@
+[tool.ruff]
+# The legacy parts of the code base predate linting; CI enforces correctness
+# rules only (syntax errors, undefined names, broken control flow), not style.
+line-length = 120
+target-version = "py310"
+extend-exclude = [
+    "firmware",
+    "hardware",
+    ".venv",
+    "build",
+]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.pytest.ini_options]
+testpaths = ["host/tests", "pi/tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

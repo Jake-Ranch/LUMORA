@@ -15,6 +15,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776AB.svg)](https://python.org)
 [![Platform](https://img.shields.io/badge/platform-Raspberry%20Pi%204-c51a4a.svg)](https://www.raspberrypi.com/)
 [![Tests](https://img.shields.io/badge/tests-34%20passed-brightgreen.svg)](#测试)
+[![CI](https://github.com/Jake-Ranch/LUMORA/actions/workflows/ci.yml/badge.svg)](https://github.com/Jake-Ranch/LUMORA/actions/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](CONTRIBUTING.md)
 
 [English](README.en.md) · [文档](docs/README.md) · [构建指南](docs/build-guide.md) · [协议](docs/protocol.md) · [硬件](hardware/README.md)

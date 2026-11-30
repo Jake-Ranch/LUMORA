@@ -15,6 +15,7 @@ transparent dome, and 360 angular slices integrate in your eye into a floating
 [![Hardware: CERN-OHL-S](https://img.shields.io/badge/hardware-CERN--OHL--S--2.0-green.svg)](hardware/LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776AB.svg)](https://python.org)
 [![Tests](https://img.shields.io/badge/tests-34%20passed-brightgreen.svg)](#tests)
+[![CI](https://github.com/Jake-Ranch/LUMORA/actions/workflows/ci.yml/badge.svg)](https://github.com/Jake-Ranch/LUMORA/actions/workflows/ci.yml)
 
 [中文](README.md) · [Docs](docs/README.md) · [Build guide](docs/build-guide.md) · [Protocol](docs/protocol.md) · [Hardware](hardware/README.md)
 

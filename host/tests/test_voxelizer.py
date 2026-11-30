@@ -6,8 +6,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-o3d = pytest.importorskip("open3d")
-trimesh = pytest.importorskip("trimesh")
+try:
+    import open3d as o3d  # noqa: F401
+    import trimesh  # noqa: F401
+except Exception as exc:  # ImportError, or a missing system lib such as libEGL
+    pytest.skip(f"Open3D/trimesh unavailable: {exc}", allow_module_level=True)
 
 from engine.open3d_voxelizer import Open3DVoxelizer  # noqa: E402
 
